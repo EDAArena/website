@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>EDAArena</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #f8faff;
+      color: #121e3c;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 2rem 0 9vh;
+      background: radial-gradient(ellipse 80% 55% at 50% 106%, #aacaff, transparent),
+                  linear-gradient(150deg, #f0f4ff, #fff 50%, #e5edff);
+    }
+    main::before, main::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 160%;
+      height: 100%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(ellipse closest-side,
+                   transparent 0 9px, #4c73dc45 9.5px, transparent 10.5px);
+      mask-image: radial-gradient(ellipse closest-side, transparent 48%, black 85%, transparent);
+    }
+    main::before { top: 69%; left: -75%; transform: rotate(13deg) }
+    main::after { top: 64%; right: -79%; transform: rotate(-16deg) }
+    h1 {
+      font-size: clamp(2rem, 15vw, 9rem);
+      letter-spacing: -.075em;
+      padding-right: .075em;
+      line-height: 1.08;
+      margin: 0;
+    }
+    p {
+      margin: clamp(1rem, 3vh, 2rem) 0 0;
+      color: #44587d;
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      letter-spacing: .05em;
+    }
+    p::before {
+      content: "";
+      display: inline-block;
+      width: .44em;
+      height: .44em;
+      margin: 0 .75em .12em 0;
+      border-radius: 50%;
+      background: #3967e7;
+      box-shadow: 0 0 0 .24em #3967e714;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EDAArena</h1>
+    <p>Coming soon</p>
+  </main>
+</body>
+</html>
