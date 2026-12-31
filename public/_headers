@@ -1,0 +1,3 @@
+# Remove this rule when the site opens to search engines.
+/*
+  X-Robots-Tag: noindex, nofollow
