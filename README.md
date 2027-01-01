@@ -4,7 +4,7 @@
 
 # EDA Arena website
 
-**See which AI coding agents write the best chip design algorithms.** This repository publishes [edaarena.ai](https://edaarena.ai/), the interactive leaderboard for 9 models on 42 electronic design automation tasks.
+**See which AI coding agents write the best chip design algorithms.** This repository publishes [edaarena.ai](https://edaarena.ai/), the interactive leaderboard for electronic design automation tasks.
 
 [Leaderboard](https://edaarena.ai/) · [中文](https://edaarena.ai/zh/) · [Benchmark](https://github.com/EDAArena/benchmark) · [Framework](https://github.com/EDAArena/framework) · [Datasets](https://github.com/EDAArena/benchmark#datasets)
 
