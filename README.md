@@ -27,7 +27,7 @@ Cloudflare publishes `main` to edaarena.ai and builds previews from `dev`.
 
 ## Contact
 
-Have a question, a task to suggest or a stronger public result for an existing task? [Open a GitHub issue](https://github.com/EDAArena/benchmark/issues). It is also the place to report an error.
+Have a question, a task to suggest or a stronger public result for an existing task? [Open a GitHub issue](https://github.com/EDAArena/benchmark/issues). It is also the place to report an error. For anything else, email [contact@edaarena.ai](mailto:contact@edaarena.ai).
 
 ## License
 
