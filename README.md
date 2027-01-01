@@ -6,7 +6,7 @@
 
 **See which AI coding agents write the best chip design algorithms.** This repository publishes [edaarena.ai](https://edaarena.ai/), the interactive leaderboard for 9 models on 42 electronic design automation tasks.
 
-[Leaderboard](https://edaarena.ai/) · [中文](https://edaarena.ai/?lang=zh) · [Benchmark](https://github.com/EDAArena/benchmark) · [Framework](https://github.com/EDAArena/framework) · [Datasets](https://github.com/EDAArena/benchmark#datasets)
+[Leaderboard](https://edaarena.ai/) · [中文](https://edaarena.ai/zh/) · [Benchmark](https://github.com/EDAArena/benchmark) · [Framework](https://github.com/EDAArena/framework) · [Datasets](https://github.com/EDAArena/benchmark#datasets)
 
 | On the site | What you can do |
 | --- | --- |
@@ -19,7 +19,8 @@
 
 | Path | Contents |
 | --- | --- |
-| `public/index.html` | The built site in one file, with its data. It also works offline |
+| `public/index.html`, `public/zh/`, `public/assets/` | The interactive leaderboard in English and Chinese |
+| `public/tasks/`, `public/models/` | A plain page of results for every task and model |
 | `worker.js` | Anonymous visit counts, without cookies or stored IP addresses |
 | `wrangler.jsonc` | Cloudflare Workers configuration |
 

@@ -9,7 +9,7 @@ const schema = [
   'CREATE TABLE IF NOT EXISTS salts (date TEXT PRIMARY KEY, salt TEXT NOT NULL) WITHOUT ROWID',
 ]
 const robots = /bot\b|crawl|spider|slurp|preview|headless|lighthouse|python|curl|wget|java\/|go-http|node|axios|monitor|facebookexternalhit/i
-const pages = /^(?:overview|metrics|tasks|compare|method|matrix|tasks\/[a-z0-9_-]{1,40})$/
+const pages = /^(?:overview|metrics|tasks|compare|method|matrix|tasks\/[a-z0-9_-]{1,40}|models(?:\/[a-z0-9._-]{1,40})?)$/
 const hosts = /^(?=.{1,80}$)[a-z0-9-]+(?:\.[a-z0-9-]+)+$/
 
 const reply = (status, body) => new Response(body === undefined ? null : JSON.stringify(body), {

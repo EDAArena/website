@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charSet="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>9 个 AI 模型的芯片设计成绩 · EDA Arena</title><meta name="description" content="GPT-6.3 Astra、Gemini 4 Neon、Claude Opus 5.5 (max, with fallback)、GPT-6.2 Sol、DeepSeek V4.1 Flash 1214、GLM-5.4、MiniMax M4、Qwen4 Max、Kimi K3.1 Pro在 42 道芯片设计题上的得分与有效用例。"/><link rel="canonical" href="https://edaarena.ai/zh/models/"/><link rel="alternate" hrefLang="en" href="https://edaarena.ai/models/"/><link rel="alternate" hrefLang="zh-CN" href="https://edaarena.ai/zh/models/"/><link rel="alternate" hrefLang="x-default" href="https://edaarena.ai/models/"/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><meta property="og:type" content="website"/><meta property="og:site_name" content="EDA Arena"/><meta property="og:title" content="9 个 AI 模型的芯片设计成绩"/><meta property="og:description" content="GPT-6.3 Astra、Gemini 4 Neon、Claude Opus 5.5 (max, with fallback)、GPT-6.2 Sol、DeepSeek V4.1 Flash 1214、GLM-5.4、MiniMax M4、Qwen4 Max、Kimi K3.1 Pro在 42 道芯片设计题上的得分与有效用例。"/><meta property="og:url" content="https://edaarena.ai/zh/models/"/><meta property="og:image" content="https://edaarena.ai/social.png"/><meta name="twitter:card" content="summary_large_image"/><style>@font-face { font-family: Geist; src: url('/assets/geist-latin-wght-normal-BgDaEnEv.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  --text: #16181d; --muted: #5b5f69; --accent: #2447d8; --copper: #e5531a; --line: #e4e4e7; --surface: #f6f6f7;
+  font: 15px/1.6 Geist, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--text); background: white;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1040px; margin: auto; padding-inline: clamp(18px, 4vw, 40px); }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; min-height: 66px; padding-block: 12px; }
+header a { color: var(--muted); font-size: 14px; }
+header .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; color: var(--text); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.brand svg { width: 26px; height: 26px; }
+main { padding-block: 30px 64px; }
+.trail { font-size: 13px; color: var(--muted); }
+.trail a { color: inherit; }
+h1 { margin: 14px 0 6px; font-size: clamp(26px, 4vw, 36px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 44px 0 12px; font-size: 21px; font-weight: 600; line-height: 1.35; }
+p { margin: 0 0 14px; max-width: 74ch; }
+.facts { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.lead { font-size: 17px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
+.button { padding: 9px 17px; border-radius: 7px; color: white; background: var(--accent); font-weight: 550; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: top; }
+thead th { color: var(--muted); font-size: 13px; vertical-align: bottom; }
+tbody th { min-width: 170px; }
+.n { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 18px; }
+.reference { background: var(--surface); }
+small { color: var(--muted); font-size: 13px; }
+tbody th small { display: block; }
+ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+li { padding-block: 5px; break-inside: avoid; }
+footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 24px; }
+footer a { color: inherit; }
+@media (max-width: 640px) { ul { columns: 1; } .n { padding-left: 12px; } tbody th { min-width: 130px; } }
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"排行榜","item":"https://edaarena.ai/zh/"},{"@type":"ListItem","position":2,"name":"9 个 AI 模型的芯片设计成绩","item":"https://edaarena.ai/zh/models/"}]}</script></head><body><header><div class="wrap"><a class="brand" href="/zh/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 32H55V21L43 9H21L9 21V43L21 55H40" fill="none" stroke="currentColor" stroke-width="9"></path><path d="M45 45H60V60H45Z" fill="#e5531a"></path></svg>EDA Arena</a><a href="/zh/">排行榜</a><a href="/zh/tasks/">任务</a><a href="/zh/models/">模型</a><a href="https://github.com/EDAArena/benchmark">GitHub</a><a href="/models/" class="language" lang="en" hrefLang="en">EN</a></div></header><main class="wrap"><nav class="trail" aria-label="位置"><span><a href="/zh/">排行榜</a></span></nav><h1>模型</h1><p class="lead">公开基准为 0 分，正分表示超过基准。</p><div class="scroll"><table><thead><tr><th>模型</th><th class="n">相对得分</th><th class="n">超过基准的题数</th><th class="n">有效用例</th></tr></thead><tbody><tr><th scope="row"><a href="/zh/models/gpt-6.3-astra/">1. GPT-6.3 Astra (max)</a></th><td class="n">+14.7</td><td class="n">36 / 42</td><td class="n">1,225 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/gemini-4-neon/">2. Gemini 4 Neon (xhigh)</a></th><td class="n">+2.7</td><td class="n">24 / 42</td><td class="n">1,176 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/claude-opus-5-5/">3. Claude Opus 5.5 (max, with fallback)</a></th><td class="n">−7.5</td><td class="n">17 / 42</td><td class="n">1,212 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/gpt-6.2-sol/">4. GPT-6.2 Sol (max)</a></th><td class="n">−9.8</td><td class="n">17 / 42</td><td class="n">1,218 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/deepseek-v4.1-flash-1214/">5. DeepSeek V4.1 Flash 1214 (max)</a></th><td class="n">−30.4</td><td class="n">10 / 42</td><td class="n">1,199 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/glm-5.4/">6. GLM-5.4 (max)</a></th><td class="n">−33.8</td><td class="n">8 / 42</td><td class="n">1,189 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/minimax-m4/">7. MiniMax M4 (max)</a></th><td class="n">−38.7</td><td class="n">6 / 42</td><td class="n">1,195 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/qwen4-max/">8. Qwen4 Max (xhigh)</a></th><td class="n">−45.1</td><td class="n">3 / 42</td><td class="n">1,193 / 1,239</td></tr><tr><th scope="row"><a href="/zh/models/kimi-k3.1-pro/">9. Kimi K3.1 Pro (max)</a></th><td class="n">−45.2</td><td class="n">2 / 42</td><td class="n">1,186 / 1,239</td></tr></tbody></table></div></main><footer><div class="wrap"><span>EDA Arena 1.0</span><a href="https://github.com/EDAArena/benchmark">题库与成绩</a><a href="https://github.com/EDAArena/benchmark#datasets">数据集</a><a href="https://github.com/EDAArena/benchmark/issues">反馈问题</a><a href="mailto:contact@edaarena.ai">联系我们</a></div></footer><script>document.querySelector('.language').onclick=()=>{try{localStorage.setItem('lang','en')}catch{}};if(location.hostname==='edaarena.ai'&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl){let s='';try{s=new URL(document.referrer).hostname}catch{}fetch('/api/visits',{method:'POST',keepalive:true,credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({page:"models",source:s,campaign:new URLSearchParams(location.search).get('utm_source')??undefined})}).catch(()=>{})}</script></body></html>
