@@ -1,5 +1,6 @@
 // Visit counts for the site. POST /api/visits records a page view and GET returns the totals.
 // No cookies, addresses or browser details are stored. A visitor is a hash that changes every day.
+// Locations are rounded to 1 degree.
 
 const schema = [
   'CREATE TABLE IF NOT EXISTS daily (date TEXT PRIMARY KEY, views INTEGER NOT NULL, visitors INTEGER NOT NULL) WITHOUT ROWID',
@@ -39,6 +40,12 @@ async function dailySalt(db, date) {
   return row.results[0].salt
 }
 
+// Cloudflare estimates the coordinates from the address. They are missing for some visits.
+function placeOf({ country, latitude, longitude } = {}) {
+  const [lat, lng] = [latitude, longitude].map(value => Math.round(parseFloat(value)))
+  if (/^[A-Z]{2}$/.test(country) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return `${country},${lat},${lng}`
+}
+
 // The first view of a visit says where it came from. Later ones leave this out.
 function sourceOf(visit, site) {
   if (visit.source === undefined) return
@@ -72,7 +79,8 @@ async function record(request, env, site) {
   const visitor = [...new Uint8Array(hash).slice(0, 12)].map(b => b.toString(16).padStart(2, '0')).join('')
 
   const source = sourceOf(visit, site)
-  const names = [['page', visit.page], ['region', request.cf?.country ?? 'XX'], ...(source ? [['source', source]] : [])]
+  const place = placeOf(request.cf)
+  const names = [['page', visit.page], ['region', request.cf?.country ?? 'XX'], ...(source ? [['source', source]] : []), ...(place ? [['place', place]] : [])]
   const fresh = 'NOT EXISTS (SELECT 1 FROM seen WHERE date = ?1 AND kind = ?2 AND name = ?3 AND visitor = ?4)'
   const add = 'DO UPDATE SET views = views + 1, visitors = visitors + excluded.visitors'
   const see = db.prepare('INSERT OR IGNORE INTO seen VALUES (?, ?, ?, ?)')
@@ -87,12 +95,13 @@ async function record(request, env, site) {
 }
 
 async function summary(db) {
-  const [days, counts] = await db.batch([
+  const [days, counts, places] = await db.batch([
     db.prepare('SELECT date, views, visitors FROM daily ORDER BY date'),
-    db.prepare('SELECT kind, name, views, visitors FROM counts ORDER BY visitors DESC, views DESC, name LIMIT 1000'),
+    db.prepare("SELECT kind, name, views, visitors FROM counts WHERE kind IN ('page', 'source', 'region') ORDER BY visitors DESC, views DESC, name LIMIT 1000"),
+    db.prepare("SELECT name, views, visitors FROM counts WHERE kind = 'place' ORDER BY visitors DESC, views DESC, name LIMIT 1000"),
   ])
   const list = kind => counts.results.filter(row => row.kind === kind).map(({ name, views, visitors }) => ({ name, views, visitors }))
-  return { updatedAt: new Date().toISOString(), days: days.results, pages: list('page'), sources: list('source'), regions: list('region') }
+  return { updatedAt: new Date().toISOString(), days: days.results, pages: list('page'), sources: list('source'), regions: list('region'), places: places.results }
 }
 
 export default {

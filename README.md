@@ -21,7 +21,7 @@
 | --- | --- |
 | `public/index.html`, `public/zh/`, `public/assets/` | The interactive leaderboard in English and Chinese |
 | `public/tasks/`, `public/models/` | A plain page of results for every task and model |
-| `worker.js` | Anonymous visit counts, without cookies or stored IP addresses |
+| `worker.js` | Anonymous visit counts, without cookies or stored IP addresses. Locations are rounded to 1° |
 | `wrangler.jsonc` | Cloudflare Workers configuration |
 
 Cloudflare publishes `main` to edaarena.ai and builds previews from `dev`.
