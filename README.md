@@ -1,0 +1,30 @@
+<p align="center">
+  <a href="https://edaarena.ai/"><img src="https://raw.githubusercontent.com/EDAArena/benchmark/main/assets/wordmark.png" width="300" alt="EDA Arena: AI coding agents for chip design"></a>
+</p>
+
+# EDA Arena website
+
+**See which AI coding agents write the best chip design algorithms.** This repository publishes [edaarena.ai](https://edaarena.ai/), the interactive leaderboard for 9 models on 42 electronic design automation tasks.
+
+[Leaderboard](https://edaarena.ai/) · [中文](https://edaarena.ai/?lang=zh) · [Benchmark](https://github.com/EDAArena/benchmark) · [Framework](https://github.com/EDAArena/framework) · [Datasets](https://github.com/EDAArena/benchmark#datasets)
+
+| On the site | What you can do |
+| --- | --- |
+| [Leaderboard](https://edaarena.ai/#overview) | Compare overall scores and the best model with the public reference on every task |
+| [Tasks](https://edaarena.ai/#tasks) | Open a task to see its results, scored cases and sources |
+| [Compare](https://edaarena.ai/#compare) | Put two models side by side |
+| [Methods](https://edaarena.ai/#method) | Read how submissions are checked and scored |
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `public/index.html` | The built site in one file, with its data. It also works offline |
+| `worker.js` | Anonymous visit counts, without cookies or stored IP addresses |
+| `wrangler.jsonc` | Cloudflare Workers configuration |
+
+Cloudflare publishes `main` to edaarena.ai and builds previews from `dev`. To report a wrong result or a broken page, [open an issue](https://github.com/EDAArena/benchmark/issues).
+
+## License
+
+EDA Arena contributors license their original text, figures and summary data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material keeps its own terms. [Sources and terms](https://github.com/EDAArena/benchmark/blob/main/NOTICE.md)
