@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://edaarena.ai/"><img src="https://raw.githubusercontent.com/EDAArena/benchmark/main/assets/wordmark.png" width="300" alt="EDA Arena: AI coding agents for chip design"></a>
+  <a href="https://edaarena.ai/"><img src="assets/wordmark.png" width="300" alt="EDA Arena: AI coding agents for chip design"></a>
 </p>
 
 # EDA Arena website
@@ -23,7 +23,11 @@
 | `worker.js` | Anonymous visit counts, without cookies or stored IP addresses |
 | `wrangler.jsonc` | Cloudflare Workers configuration |
 
-Cloudflare publishes `main` to edaarena.ai and builds previews from `dev`. To report a wrong result or a broken page, [open an issue](https://github.com/EDAArena/benchmark/issues).
+Cloudflare publishes `main` to edaarena.ai and builds previews from `dev`.
+
+## Contact
+
+Have a question, a task to suggest or a stronger public result for an existing task? [Open a GitHub issue](https://github.com/EDAArena/benchmark/issues). It is also the place to report an error.
 
 ## License
 
